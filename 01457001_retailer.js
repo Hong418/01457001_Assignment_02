@@ -227,13 +227,11 @@ function openProductModal(productId) {
 	modalAddBtn.textContent = isSoldOut ? "Sold Out" : "加入購物車";
 
 	modalEl.classList.remove("hidden");
-	modalEl.setAttribute("aria-hidden", "false");
 }
 
 function closeProductModal() {
 	activeModalProductId = null;
 	modalEl.classList.add("hidden");
-	modalEl.setAttribute("aria-hidden", "true");
 }
 
 // 購物車操作（新增、增減數量、移除）

@@ -9,106 +9,105 @@
     </head>
 
     <body>
-    <!-- 頁首&導覽列 -->
-    <header class="navbar">
-        <div class="nav-container">
-            <div class="brand">
-                <h1 class="logo">中信兄弟 X 富邦悍將 精選周邊商品店</h1>
-                <span class="subtitle">CPBL中華職棒-我最喜歡兩隊的官方周邊</span>
+        <!-- 頁首&導覽列 -->
+        <header class="navbar">
+            <div class="nav-container">
+                <div class="brand">
+                    <h1 class="logo">中信兄弟 X 富邦悍將 精選周邊商品店</h1>
+                    <span class="subtitle">CPBL中華職棒-我最喜歡兩隊的官方周邊</span>
+                </div>
+                <div class="cart-badge">
+                    購物車：<span id="nav-cart-count">0</span> 件
+                </div>
             </div>
-            <div class="cart-badge">
-                購物車：<span id="nav-cart-count">0</span> 件
+        </header>
+
+        <!-- main(左邊10格商品 + 右邊購物車) -->
+        <main class="main-container">
+            <section class="products-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">精選應援商品（共 10 款）</h2>
+                        <p class="section-hint">點擊商品圖片或名稱可查看詳細介紹與庫存</p>
+                    </div>
+
+                    <!-- 球隊篩選列 -->
+                    <div class="filter-bar" id="filter-bar">
+                        <button class="filter-btn active" data-team="all" type="button">
+                            全部商品
+                            <img src="Logo_cpbl.png" alt="CPBL隊徽" class="btn-icon">
+                        </button>
+                        <button class="filter-btn" data-team="中信兄弟" type="button">
+                            中信兄弟
+                            <img src="Logo_brothers.png" alt="中信兄弟隊徽" class="btn-icon">
+                        </button>
+                        <button class="filter-btn" data-team="富邦悍將" type="button">
+                            富邦悍將
+                            <img src="Logo_Guardians.png" alt="富邦悍將隊徽" class="btn-icon">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 10個商品 -->
+                <div id="product-list" class="product-grid"></div>
+            </section>
+
+            <!-- 購物車側邊欄 -->
+            <aside class="cart-section">
+                <div class="cart-header">
+                    <h2 class="section-title">我的應援購物車</h2>
+                    <button id="clear-cart-btn" class="btn-text" type="button">清空</button>
+                </div>
+
+                <!-- 購物車項目清單 -->
+                <div id="cart-items" class="cart-items"></div>
+
+                <!-- 總金額 -->
+                <div class="cart-footer">
+                    <div class="total-row">
+                        <span>總計金額：</span>
+                        <span class="total-price">NT$ <span id="cart-total">0</span></span>
+                    </div>
+                    <button id="checkout-btn" class="btn-primary btn-full" type="button">確認結帳</button>
+                </div>
+            </aside>
+        </main>
+
+        <!-- 商品description彈出視窗(預設為隱藏) -->
+        <div id="product-modal" class="modal hidden">
+            <div class="modal-content">
+                <button id="close-modal-btn" class="modal-close" type="button">&times;</button>
+                <img id="modal-img" src="" alt="商品圖片" class="modal-img">
+                <div class="modal-body">
+                    <span id="modal-team" class="team-badge"></span>
+                    <h3 id="modal-title" class="modal-title"></h3>
+                    <p id="modal-price" class="modal-price"></p>
+                    <p id="modal-stock" class="modal-stock"></p>
+                    <p id="modal-desc" class="modal-desc"></p>
+                    <button id="modal-add-btn" class="btn-primary btn-full" type="button">加入購物車</button>
+                </div>
             </div>
         </div>
-    </header>
 
-    <!-- main(左邊10格商品 + 右邊購物車) -->
-    <main class="main-container">
-        <section class="products-section">
-        <div class="section-header">
-            <div>
-                <h2 class="section-title">精選應援商品（共 10 款）</h2>
-                <p class="section-hint">點擊商品圖片或名稱可查看詳細介紹與庫存</p>
-            </div>
+        <!-- 底部的操作提示訊息 -->
+        <div id="hint" class="hint"></div>
 
-            <!-- 球隊篩選列 -->
-            <div class="filter-bar" id="filter-bar">
-            <button class="filter-btn active" data-team="all" type="button">
-                全部商品
-                <img src="Logo_cpbl.png" alt="CPBL隊徽" class="btn-icon">
-            </button>
-            <button class="filter-btn" data-team="中信兄弟" type="button">
-                中信兄弟
-                <img src="Logo_brothers.png" alt="中信兄弟隊徽" class="btn-icon">
-            </button>
-            <button class="filter-btn" data-team="富邦悍將" type="button">
-                富邦悍將
-                <img src="Logo_Guardians.png" alt="富邦悍將隊徽" class="btn-icon">
-            </button>
-            </div>
-        </div>
+        <!-- 頁尾 -->
+        <footer>
+            <p>Made By 01457001 陳宥宏</p>
+            <p>Web Programming Assignment 02_UX Design for Online Retailer</p>
+            <p class="back-to-top"><a href="#">⬆ 回到頂部</a></p>
+        </footer>
 
-        <!-- 10個商品 -->
-        <div id="product-list" class="product-grid"></div>
-        </section>
-
-        <!-- 購物車側邊欄 -->
-        <aside class="cart-section">
-        <div class="cart-header">
-            <h2 class="section-title">我的應援購物車</h2>
-            <button id="clear-cart-btn" class="btn-text" type="button">清空</button>
-        </div>
-
-        <!-- 購物車項目清單 -->
-        <div id="cart-items" class="cart-items"></div>
-
-        <!-- 總金額 -->
-        <div class="cart-footer">
-            <div class="total-row">
-                <span>總計金額：</span>
-                <span class="total-price">NT$ <span id="cart-total">0</span></span>
-            </div>
-            <button id="checkout-btn" class="btn-primary btn-full" type="button">確認結帳</button>
-        </div>
-        </aside>
-    </main>
-
-    <!-- 商品description彈出視窗(預設為隱藏) -->
-    <div id="product-modal" class="modal hidden" aria-hidden="true">
-        <div class="modal-content">
-        <button id="close-modal-btn" class="modal-close" type="button" aria-label="關閉視窗">&times;</button>
-        <img id="modal-img" src="" alt="商品圖片" class="modal-img">
-        <div class="modal-body">
-            <span id="modal-team" class="team-badge"></span>
-            <h3 id="modal-title" class="modal-title"></h3>
-            <p id="modal-price" class="modal-price"></p>
-            <p id="modal-stock" class="modal-stock"></p>
-            <p id="modal-desc" class="modal-desc"></p>
-            <button id="modal-add-btn" class="btn-primary btn-full" type="button">加入購物車</button>
-        </div>
-        </div>
-    </div>
-
-    <!-- 底部的操作提示訊息 -->
-    <div id="hint" class="hint"></div>
-
-    <script src="01457001_retailer.js"></script>
+        <script src="01457001_retailer.js"></script>
     </body>
-
-    <!-- 頁尾 -->
-	<footer>
-		<p>Made By 01457001 陳宥宏</p>
-		<p>Web Programming Assignment 02_UX Design for Online Retailer</p>
-		<p class="back-to-top"><a href="#">⬆ 回到頂部</a></p>
-	</footer>
 </html>
 
-
 <!-- 
-	Summary of AI interaction if any:
-			我在做這次作業有問AI一些CSS美編和排版的問題和最後請他再幫我美化，像是篩選按鈕的中文字和隊徽圖片要怎麼對齊、滑鼠移到卡片上卡片會浮起來、
+    Summary of AI interaction if any:
+            我在做這次作業有問AI一些CSS美編和排版的問題和最後請他再幫我美化，像是篩選按鈕的中文字和隊徽圖片要怎麼對齊、滑鼠移到卡片上卡片會浮起來、
             商品詳情視窗和底部會跳一些像是"已移除商品"的提示訊息。在寫JavaScript 的時候我也有遇到一些功能寫不出來和除錯上的問題，
-			像是怎麼用js把商品和購物車清單動態顯示在畫面上、怎麼用LocalStorage 存購物車的東西才不會按f5就全部不見、
+            像是怎麼用js把商品和購物車清單動態顯示在畫面上、怎麼用LocalStorage 存購物車的東西才不會按f5就全部不見、
             庫存扣到0的時候按鈕要自動變成"Sold Out"不能按，以上這些我都有去問AI該怎麼做。
-            其他網頁架構、CPBL的商品主題、圖片、商品介紹都是我自己自己上網找資料整理後寫出來的。
+            其他網頁架構、CPBL的商品主題、圖片、商品介紹都是我自己上網找資料整理後寫出來的。
 -->
